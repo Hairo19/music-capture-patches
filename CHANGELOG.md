@@ -1,3 +1,9 @@
+## [1.0.1](https://github.com/Hairo19/music-capture-patches/compare/v1.0.0...v1.0.1) (2026-12-30)
+
+### 🐛 Bug Fixes
+
+* publish music sticker capture patch ([b1a8307](https://github.com/Hairo19/music-capture-patches/commit/b1a8307dfe21e033f29de4de07291f020c678fcb))
+
 ## 1.0.0 (2026-12-30)
 
 ### ✨ New Features
