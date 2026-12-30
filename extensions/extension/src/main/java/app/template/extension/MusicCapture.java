@@ -14,7 +14,24 @@ public final class MusicCapture {
 
     private static final Pattern LABEL = Pattern.compile("label\\\\*\":\\\\*\"(\\d+)");
 
+    private static boolean announced;
+
     private MusicCapture() { }
+
+    private static File append(File directory, byte[] data) throws java.io.IOException {
+        directory.mkdirs();
+        File file = new File(directory, "music-capture.txt");
+        try (OutputStream out = new FileOutputStream(file, true)) {
+            out.write(data);
+        }
+        return file;
+    }
+
+    private static void toast(final Application app, final String message) {
+        new android.os.Handler(android.os.Looper.getMainLooper()).post(() ->
+                android.widget.Toast.makeText(app, message,
+                        android.widget.Toast.LENGTH_LONG).show());
+    }
 
     public static void publish(String topic, int qos, byte[] payload) {
         try {
@@ -34,13 +51,19 @@ public final class MusicCapture {
 
             Application app = (Application) Class.forName("android.app.ActivityThread")
                     .getMethod("currentApplication").invoke(null);
-            File file = new File(new File(android.os.Environment.getExternalStoragePublicDirectory(
-                    android.os.Environment.DIRECTORY_DOWNLOADS), "MessengerAvatarEffects"),
-                    "music-capture.txt");
-            file.getParentFile().mkdirs();
+            byte[] data = line.toString().getBytes("UTF-8");
+            File download = new File(android.os.Environment.getExternalStoragePublicDirectory(
+                    android.os.Environment.DIRECTORY_DOWNLOADS), "MessengerAvatarEffects");
             synchronized (MusicCapture.class) {
-                try (OutputStream out = new FileOutputStream(file, true)) {
-                    out.write(line.toString().getBytes("UTF-8"));
+                File file;
+                try {
+                    file = append(download, data);
+                } catch (Exception denied) {
+                    file = append(app.getExternalFilesDir(null), data);
+                }
+                if (!announced) {
+                    announced = true;
+                    toast(app, "Capture log: " + file);
                 }
             }
         } catch (Throwable failure) {
