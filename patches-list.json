@@ -91,38 +91,9 @@
       "options": []
     },
     {
-      "name": "Messenger Avatar GIF Override",
-      "description": "Replaces Messenger avatar power-up GIFs with files stored in Downloads.",
-      "default": true,
-      "category": null,
-      "compatiblePackages": [
-        {
-          "packageName": "com.facebook.orca",
-          "name": "Messenger",
-          "description": null,
-          "apkFileType": "APK",
-          "appIconColor": "#1877F2",
-          "signatures": null,
-          "formFactor": "MOBILE",
-          "targets": [
-            {
-              "version": "591.1.0.72.94",
-              "versionCodes": {
-                "ARMEABI_V7A": 348119580
-              },
-              "isExperimental": false,
-              "minSdk": null,
-              "description": null
-            }
-          ]
-        }
-      ],
-      "options": []
-    },
-    {
-      "name": "Messenger Music Capture",
-      "description": "Captures music-picker searches, song details, parsed song data, sender inputs and outgoing music-sticker XMA.",
-      "default": true,
+      "name": "Messenger Music Sticker Capture (debug)",
+      "description": "Logs outgoing music sticker requests to a file. Remove after capturing.",
+      "default": false,
       "category": null,
       "compatiblePackages": [
         {

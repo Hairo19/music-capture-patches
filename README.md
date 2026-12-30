@@ -19,11 +19,11 @@ Click the button below, or manually add this repo url to Morphe Manager: https:/
 ## 🩹 Patches list
 
 <!-- PATCHES_START -->
-> **[v1.0.0](https://github.com/Hairo19/morphe-capture-patches-/releases/tag/v1.0.0)**&nbsp;&nbsp;&middot;&nbsp;&nbsp;`main`&nbsp;&nbsp;&middot;&nbsp;&nbsp;**4 patches** across **1 app**&nbsp;&nbsp;&middot;&nbsp;&nbsp;[Full details](PATCHES.md)
+> **[v1.0.0](https://github.com/Hairo19/music-capture-patches/releases/tag/v1.0.0)**&nbsp;&nbsp;&middot;&nbsp;&nbsp;`main`&nbsp;&nbsp;&middot;&nbsp;&nbsp;**3 patches** across **1 app**&nbsp;&nbsp;&middot;&nbsp;&nbsp;[Full details](PATCHES.md)
 
 | # | App | Patches | Version | Package |
 |---|---|---|---|---|
-| 1 | [**Messenger**](PATCHES.md#messenger-comfacebookorca) | 4 | `591.1.0.72.94` | [`com.facebook.orca`](https://play.google.com/store/apps/details?id=com.facebook.orca) |
+| 1 | [**Messenger**](PATCHES.md#messenger-comfacebookorca) | 3 | `591.1.0.72.94` | [`com.facebook.orca`](https://play.google.com/store/apps/details?id=com.facebook.orca) |
 <!-- PATCHES_END -->
 
 ### 🛠️ Building locally
