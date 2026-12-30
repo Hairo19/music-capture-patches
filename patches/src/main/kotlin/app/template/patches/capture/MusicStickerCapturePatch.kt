@@ -27,5 +27,22 @@ val messengerMusicStickerCapturePatch = bytecodePatch(
                 0,
                 "invoke-static/range {p0 .. p2}, Lapp/template/extension/MusicCapture;->publish(Ljava/lang/String;I[B)V"
             )
+
+        // Lower level: where the MQTT service hands every publish to native code.
+        val wrapper = "Lcom/facebook/mqtt/service/XplatNativeClientWrapper;"
+        listOf(
+            "publish" to "Lcom/facebook/mqtt/service/MqttPublishListener;",
+            "publishExt" to "Lcom/facebook/mqtt/service/MqttPublishExtListener;",
+        ).forEach { (method, listener) ->
+            Fingerprint(
+                definingClass = wrapper,
+                name = method,
+                returnType = "I",
+                parameters = listOf("Ljava/lang/String;", "[B", "LX/2sm;", listener)
+            ).match(classDefBy(wrapper)).method.addInstructions(
+                0,
+                "invoke-static/range {p1 .. p2}, Lapp/template/extension/MusicCapture;->send(Ljava/lang/String;[B)V"
+            )
+        }
     }
 }

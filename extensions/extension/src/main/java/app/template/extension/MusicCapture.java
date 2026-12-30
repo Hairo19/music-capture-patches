@@ -33,6 +33,10 @@ public final class MusicCapture {
                         android.widget.Toast.LENGTH_LONG).show());
     }
 
+    public static void send(String topic, byte[] payload) {
+        publish(topic, -1, payload);
+    }
+
     public static void publish(String topic, int qos, byte[] payload) {
         try {
             if (topic == null || payload == null) return;
