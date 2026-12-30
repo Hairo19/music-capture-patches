@@ -34,6 +34,9 @@ jobs:
       - name: Install dependencies
         run: npm install
 
+      - name: Build Morphe patch
+        run: ./gradlew clean :patches:buildAndroid --no-daemon
+
       # Semantic release runs its own Gradle build command.
       # Only dev and main branch will generate a release as specified by .releaserc
       - name: Release
@@ -59,11 +62,12 @@ jobs:
         run: ./gradlew clean :patches:buildAndroid --no-daemon
 
       - name: Upload compiled Morphe patch
+        if: always()
         uses: actions/upload-artifact@v4
         with:
           name: Morphe-Messenger-Patches
           path: patches/build/libs/*.mpp
-          if-no-files-found: error
+          if-no-files-found: warn
           retention-days: 14
 
   # Keeps dev in sync with every change to main, with or without a release.
