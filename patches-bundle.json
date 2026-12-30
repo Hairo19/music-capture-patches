@@ -1,7 +1,7 @@
 {
-  "created_at": "2026-12-30T13:45:37",
-  "description": "## [1.0.1](https://github.com/Hairo19/music-capture-patches/compare/v1.0.0...v1.0.1) (2026-12-30)\n\n### 🐛 Bug Fixes\n\n* publish music sticker capture patch ([b1a8307](https://github.com/Hairo19/music-capture-patches/commit/b1a8307dfe21e033f29de4de07291f020c678fcb))",
-  "download_url": "https://github.com/Hairo19/music-capture-patches/releases/download/v1.0.1/patches-1.0.1.mpp",
+  "created_at": "2026-12-30T14:11:45",
+  "description": "## [1.0.2](https://github.com/Hairo19/music-capture-patches/compare/v1.0.1...v1.0.2) (2026-12-30)\n\n### 🐛 Bug Fixes\n\n* hook MQTT wrapper for capture ([7877d99](https://github.com/Hairo19/music-capture-patches/commit/7877d99cbab893082f73aa2b7975ec1af790147f))",
+  "download_url": "https://github.com/Hairo19/music-capture-patches/releases/download/v1.0.2/patches-1.0.2.mpp",
   "signature_download_url": "",
-  "version": "1.0.1"
+  "version": "1.0.2"
 }
