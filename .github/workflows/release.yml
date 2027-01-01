@@ -63,7 +63,7 @@ jobs:
 
       - name: Upload compiled Morphe patch
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: Morphe-Messenger-Patches
           path: patches/build/libs/*.mpp
